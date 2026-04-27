@@ -1,0 +1,16 @@
+<?php
+session_start();
+require_once __DIR__ . '/../config/database.php';
+
+if (!isset($_SESSION['user_id'])) {
+    echo json_encode(['success' => false]);
+    exit;
+}
+
+$id = $_POST['id'] ?? 0;
+
+$stmt = $pdo->prepare("UPDATE notifications SET is_read = 1 WHERE id = ? AND user_id = ?");
+$stmt->execute([$id, $_SESSION['user_id']]);
+
+echo json_encode(['success' => true]);
+?>
